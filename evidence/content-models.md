@@ -69,7 +69,7 @@
 | Metadata    |                                                       |
 | ----------- | ----------------------------------------------------- |
 | Title       | Open positions                                        |
-| Description | All open positions at Codeland, by location and team. |
+| Description | All open positions at Codehills, by location and team. |
 
 - Two columns, key / value. Title and Description on every page; the root page also has `Robots | noindex`.
 
@@ -78,12 +78,12 @@
 Three sections separated by section breaks (`---`), no block table:
 
 ```
-[Careers at Codeland](/en/)
+[Careers at Codehills](/en/)
 ---
 - [Jobs](/en/jobs)
 - Company
   - [About](/en/about)
-  - [Life at Codeland](/en/life)
+  - [Life at Codehills](/en/life)
 ---
 - [EN](/en/)
 - [IT](/it/)
