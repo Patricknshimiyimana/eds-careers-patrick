@@ -1,3 +1,6 @@
+/* variants override base rules that use :has() or longer selectors */
+/* stylelint-disable no-descending-specificity */
+
 .cards > ul {
   list-style: none;
   margin: 0;
@@ -8,12 +11,14 @@
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
   background-color: var(--background-color);
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  margin: 20px 24px 24px;
 }
 
 .cards .cards-card-image {
@@ -24,4 +29,90 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body > :first-child {
+  margin-top: 0;
+}
+
+/* variant: steps (numbered, no images) */
+.cards.steps > ul {
+  counter-reset: step;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.cards.steps > ul > li {
+  counter-increment: step;
+  border: 0;
+  border-top: 3px solid var(--brand-green);
+  border-radius: 0;
+  background: transparent;
+}
+
+.cards.steps .cards-card-body {
+  margin: 16px 0 0;
+}
+
+.cards.steps .cards-card-body::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--link-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 800;
+}
+
+.cards.steps .cards-card-body p {
+  margin: 6px 0 0;
+  color: var(--muted-text-color);
+  font-size: var(--body-font-size-s);
+}
+
+.cards.steps .cards-card-body p:first-of-type {
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: 700;
+}
+
+/* variant: places (photo with the caption on top of it) */
+.cards.places > ul > li {
+  position: relative;
+  border: 0;
+  background: var(--dark-color);
+  color: var(--background-color);
+}
+
+.cards.places > ul > li img {
+  aspect-ratio: 4 / 5;
+}
+
+.cards.places .cards-card-image + .cards-card-body {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 64px 24px 24px;
+  background: linear-gradient(to top, rgb(35 43 47 / 90%), rgb(35 43 47 / 0%));
+}
+
+.cards.places > ul > li:has(> .cards-card-body:only-child) {
+  display: flex;
+  min-height: 240px;
+}
+
+.cards.places .cards-card-body:only-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 24px;
+}
+
+.cards.places .cards-card-body p {
+  margin: 4px 0 0;
+  font-size: var(--body-font-size-xs);
+}
+
+.cards.places .cards-card-body p:first-child {
+  margin: 0;
+  font-size: var(--heading-font-size-m);
+  font-weight: 800;
 }

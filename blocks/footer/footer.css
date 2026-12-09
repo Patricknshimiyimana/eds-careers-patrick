@@ -1,16 +1,54 @@
 footer {
-  background-color: var(--light-color);
+  background-color: var(--dark-color);
+  color: #c9cdd6;
   font-size: var(--body-font-size-xs);
 }
 
 footer .footer > div {
+  position: relative;
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 56px 24px 32px;
 }
 
 footer .footer p {
   margin: 0;
+}
+
+footer .footer p + p {
+  margin-top: 8px;
+}
+
+footer .footer a:any-link {
+  color: #c9cdd6;
+}
+
+footer .footer a:hover {
+  color: var(--brand-green);
+}
+
+/* logo above the footer columns */
+footer .footer > div::before {
+  content: 'CodeHills';
+  display: block;
+  margin-bottom: 32px;
+  padding-left: 44px;
+  color: var(--background-color);
+  font-size: var(--heading-font-size-s);
+  font-weight: 800;
+  line-height: 32px;
+}
+
+/* logo mark, round like the CodeHills logo */
+footer .footer > div::after {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: url('../../icons/codehills-logo.jpg') center / cover;
 }
 
 /* all footer columns start at the top, so their headings line up */
@@ -20,17 +58,25 @@ footer .footer .columns > div {
 
 footer .footer .columns h3 {
   margin-top: 0;
+  color: var(--background-color);
+  font-size: var(--body-font-size-s);
+  letter-spacing: 0;
 }
 
 /* copyright line: full width below the footer columns */
 footer .footer .columns-wrapper + .default-content-wrapper {
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid #dadada;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #3a4348;
+  font-size: 13px;
 }
 
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 56px 32px 32px;
+  }
+
+  footer .footer > div::after {
+    left: 32px;
   }
 }
