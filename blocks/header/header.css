@@ -137,7 +137,8 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 /* brand */
 header .nav-brand {
   grid-area: brand;
-  flex-basis: 128px;
+  flex-basis: auto;
+  white-space: nowrap;
   font-size: var(--heading-font-size-s);
   font-weight: 700;
   line-height: 1;
@@ -236,6 +237,7 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
   header nav .nav-sections ul {
     display: flex;
     gap: 24px;
+    align-items: center;
     margin: 0;
   }
 

@@ -31,6 +31,7 @@
 }
 
 .jobs li {
+  position: relative;
   padding: 16px 24px;
   border: 1px solid var(--light-color);
   border-radius: 8px;
@@ -64,4 +65,22 @@
   .jobs ul {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* the whole card opens the job page when the role has a link */
+.jobs h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.jobs li:has(h2 a) {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.jobs li:has(h2 a):hover,
+.jobs li:has(h2 a):focus-within {
+  border-color: var(--link-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
 }

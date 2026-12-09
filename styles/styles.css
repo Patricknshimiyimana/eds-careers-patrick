@@ -323,3 +323,21 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* template: article (job pages, set through bulk metadata) */
+body.article main > .section > div {
+  max-width: 760px;
+}
+
+body.article main h1 + p strong {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background-color: var(--light-color);
+  color: var(--link-color);
+  font-size: var(--body-font-size-xs);
+}
+
+body.article main h2 {
+  margin-top: 40px;
+}

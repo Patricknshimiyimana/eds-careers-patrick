@@ -37,6 +37,10 @@
 
 .teaser.dark a:any-link {
   color: inherit;
+
+  /* keep the call to action recognisable as a link on the dark background */
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (width >= 900px) {
@@ -45,5 +49,34 @@
     align-items: center;
     gap: 48px;
     padding: 48px;
+  }
+}
+
+/* several teasers in one section: cards side by side on desktop */
+@media (width >= 900px) {
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 32px;
+  }
+
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) > .teaser-wrapper {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) .teaser {
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
   }
 }

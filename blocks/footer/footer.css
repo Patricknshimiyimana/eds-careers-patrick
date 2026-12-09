@@ -13,6 +13,22 @@ footer .footer p {
   margin: 0;
 }
 
+/* all footer columns start at the top, so their headings line up */
+footer .footer .columns > div {
+  align-items: flex-start;
+}
+
+footer .footer .columns h3 {
+  margin-top: 0;
+}
+
+/* copyright line: full width below the footer columns */
+footer .footer .columns-wrapper + .default-content-wrapper {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #dadada;
+}
+
 @media (width >= 900px) {
   footer .footer > div {
     padding: 40px 32px 24px;
