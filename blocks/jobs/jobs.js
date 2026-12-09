@@ -2,10 +2,12 @@ import { fetchPlaceholders } from '../../scripts/i18n.js';
 
 /**
  * Jobs block: open positions from a sheet, with a keyword search,
- * a location filter and a team filter.
+ * a location filter and a department filter.
  * Content model: one cell with a link to the sheet, e.g. /en/jobs-data.json
- * Sheet columns: Role, Location, Team, Link, and optionally Summary.
- * The filters read and write URL parameters (?q=…&location=…&team=…),
+ * Sheet columns: Role, Location, Department, Link, and optionally Summary.
+ * Expand step of the team → department change: a sheet that still has the
+ * old Team column keeps working, and ?team= links are still understood.
+ * The filters read and write URL parameters (?q=…&location=…&department=…),
  * so the hero search and shared links open the list already filtered.
  * Variant "list": the roles only, without filters (e.g. on the home page).
  * @param {Element} block The jobs block element
@@ -61,7 +63,9 @@ export default async function decorate(block) {
   } catch {
     // no sheet: render an empty list
   }
-  const jobs = data.filter((job) => job.Role);
+  // Department replaces Team; fall back to Team while sheets are migrated
+  const jobs = data.filter((job) => job.Role)
+    .map((job) => ({ ...job, Department: job.Department || job.Team || '' }));
 
   const ph = await fetchPlaceholders();
   const text = (key, fallback) => ph[key] || fallback;
@@ -82,20 +86,22 @@ export default async function decorate(block) {
   keywordField.append(keyword);
 
   const location = buildSelect('location', text('filterLocation', 'Location'), text('allLocations', 'All locations'), unique(jobs, 'Location'));
-  const team = buildSelect('team', text('filterTeam', 'Team'), text('allTeams', 'All teams'), unique(jobs, 'Team'));
-  filters.append(keywordField, location.field, team.field);
+  const departmentText = text('department', 'Department');
+  const allDepartments = text('allDepartments', 'All departments');
+  const department = buildSelect('department', departmentText, allDepartments, unique(jobs, 'Department'));
+  filters.append(keywordField, location.field, department.field);
 
-  // quick team chips with counts
+  // quick department chips with counts
   const chips = document.createElement('div');
   chips.className = 'jobs-chips';
   chips.setAttribute('role', 'group');
-  chips.setAttribute('aria-label', text('filterTeam', 'Team'));
-  const chipValues = [['', text('allTeams', 'All teams'), jobs.length],
-    ...unique(jobs, 'Team').map((t) => [t, t, jobs.filter((job) => job.Team === t).length])];
+  chips.setAttribute('aria-label', departmentText);
+  const chipValues = [['', allDepartments, jobs.length],
+    ...unique(jobs, 'Department').map((d) => [d, d, jobs.filter((job) => job.Department === d).length])];
   const chipButtons = chipValues.map(([value, label, count]) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.dataset.team = value;
+    button.dataset.department = value;
     button.textContent = `${label} · ${count}`;
     chips.append(button);
     return button;
@@ -107,18 +113,23 @@ export default async function decorate(block) {
   const items = jobs.map((job) => {
     const li = document.createElement('li');
     li.dataset.location = job.Location || '';
-    li.dataset.team = job.Team || '';
-    li.dataset.search = [job.Role, job.Team, job.Location, job.Summary].join(' ').toLowerCase();
+    li.dataset.department = job.Department;
+    li.dataset.search = [job.Role, job.Department, job.Location, job.Summary].join(' ').toLowerCase();
 
     const meta = document.createElement('p');
     meta.className = 'jobs-meta';
-    [job.Team, job.Location].forEach((value, i) => {
-      if (!value) return;
+    if (job.Department) {
       const tag = document.createElement('span');
-      tag.className = i === 0 ? 'jobs-team' : 'jobs-location';
-      tag.textContent = value;
+      tag.className = 'jobs-department';
+      tag.textContent = `${departmentText}: ${job.Department}`;
       meta.append(tag);
-    });
+    }
+    if (job.Location) {
+      const tag = document.createElement('span');
+      tag.className = 'jobs-location';
+      tag.textContent = job.Location;
+      meta.append(tag);
+    }
     li.append(meta);
 
     const role = document.createElement('h2');
@@ -165,7 +176,7 @@ export default async function decorate(block) {
     let shown = 0;
     items.forEach((li) => {
       const match = (!location.select.value || li.dataset.location === location.select.value)
-        && (!team.select.value || li.dataset.team === team.select.value)
+        && (!department.select.value || li.dataset.department === department.select.value)
         && (!q || li.dataset.search.includes(q));
       li.hidden = !match;
       if (match) shown += 1;
@@ -173,12 +184,14 @@ export default async function decorate(block) {
     empty.hidden = shown > 0;
     status.textContent = statusText.replace('{0}', shown).replace('{1}', items.length);
     chipButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', button.dataset.team === team.select.value);
+      button.setAttribute('aria-pressed', button.dataset.department === department.select.value);
     });
 
     if (updateUrl) {
       const url = new URL(window.location.href);
-      const values = [['q', keyword.value.trim()], ['location', location.select.value], ['team', team.select.value]];
+      url.searchParams.delete('team');
+      const values = [['q', keyword.value.trim()], ['location', location.select.value],
+        ['department', department.select.value]];
       values.forEach(([key, value]) => {
         if (value) url.searchParams.set(key, value);
         else url.searchParams.delete(key);
@@ -194,14 +207,14 @@ export default async function decorate(block) {
     if (value && [...select.options].some((o) => o.value === value)) select.value = value;
   };
   setIfOption(location.select, params.get('location'));
-  setIfOption(team.select, params.get('team'));
+  setIfOption(department.select, params.get('department') || params.get('team'));
 
   keyword.addEventListener('input', () => apply());
   location.select.addEventListener('change', () => apply());
-  team.select.addEventListener('change', () => apply());
+  department.select.addEventListener('change', () => apply());
   chipButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      team.select.value = button.dataset.team;
+      department.select.value = button.dataset.department;
       apply();
     });
   });
