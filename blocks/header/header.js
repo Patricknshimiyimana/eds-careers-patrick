@@ -116,6 +116,29 @@ export default async function decorate(block) {
     brandLink.closest('.button-container').className = '';
   }
 
+  // brand: CodeHills logo mark and name, then the authored text (e.g. "Careers") as a label
+  const homeLink = navBrand.querySelector('a');
+  if (homeLink && !homeLink.querySelector('img')) {
+    const label = document.createElement('span');
+    label.className = 'nav-brand-label';
+    label.append(...homeLink.childNodes);
+    const logo = document.createElement('img');
+    logo.src = `${window.hlx.codeBasePath}/icons/codehills-logo.jpg`;
+    logo.alt = '';
+    logo.width = 36;
+    logo.height = 36;
+    const name = document.createElement('span');
+    name.className = 'nav-brand-name';
+    name.textContent = 'CodeHills';
+    homeLink.append(logo, name, label);
+  }
+
+  // tools: a link written in bold (strong) becomes the header call-to-action button
+  nav.querySelectorAll('.nav-tools strong > a, .nav-tools a.button').forEach((a) => {
+    a.className = 'button primary';
+    a.closest('li')?.classList.add('nav-cta');
+  });
+
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {

@@ -2,7 +2,7 @@
   display: grid;
   gap: 24px;
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--radius-m, 20px);
   background-color: var(--light-color, #f8f8f8);
   color: var(--text-color, #131313);
 }
@@ -14,7 +14,7 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--radius-s, 12px);
 }
 
 .teaser .teaser-content > :first-child {
@@ -24,9 +24,14 @@
 .teaser .teaser-eyebrow {
   margin-bottom: 8px;
   font-size: var(--body-font-size-xs, 14px);
+  color: var(--link-color);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.teaser.dark .teaser-eyebrow {
+  color: var(--brand-green);
 }
 
 /* variant: Teaser (dark) */
@@ -37,6 +42,10 @@
 
 .teaser.dark a:any-link {
   color: inherit;
+
+  /* keep the call to action recognisable as a link on the dark background */
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (width >= 900px) {
@@ -46,4 +55,53 @@
     gap: 48px;
     padding: 48px;
   }
+}
+
+/* several teasers in one section: cards side by side on desktop */
+@media (width >= 900px) {
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 32px;
+  }
+
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) > .teaser-wrapper {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) .teaser {
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+  }
+}
+
+/* heading and intro above a row of teasers span the whole row */
+@media (width >= 900px) {
+  main > .section.teaser-container:has(.teaser-wrapper + .teaser-wrapper) > .default-content-wrapper {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+}
+
+/* teasers on a light section stand out as white cards */
+main > .section.light .teaser:not(.dark) {
+  background-color: var(--background-color, #fff);
+}
+
+/* stacked teasers on small screens need space between them */
+main > .section > .teaser-wrapper + .teaser-wrapper {
+  margin-top: 24px;
 }
