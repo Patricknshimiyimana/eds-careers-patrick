@@ -121,7 +121,7 @@
   font-weight: 600;
 }
 
-.jobs .jobs-meta .jobs-team {
+.jobs .jobs-meta .jobs-department {
   background: var(--tint-blue);
   color: var(--link-hover-color);
 }
