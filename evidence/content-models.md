@@ -34,8 +34,10 @@
 | [/en/jobs-data.json](/en/jobs-data.json) |
 
 - One row, one cell: a link (or plain text path) to the language's jobs sheet.
-- Shows a "Location" select (all locations plus one option per location in the sheet), then one card per job: the role as a heading (linked when `Link` is set) and labels for location and team.
-- When no job matches the filter, a short message is shown. Texts come from the placeholders `filterLocation`, `allLocations`, `noJobs`.
+- Sheet columns: `Role`, `Location`, `Department`, `Link`, optionally `Summary`. (`Department` replaced `Team` in Step 10, see [change-request.md](change-request.md).)
+- Shows a keyword search, a "Location" select, a "Department" select and department chips, then one card per job: the role as a heading (linked when `Link` is set) and labels for location and department ("Department: Engineering").
+- The filters read and write `?q=`, `?location=` and `?department=`.
+- When no job matches the filter, a short message is shown. Texts come from the placeholders `filterLocation`, `allLocations`, `department`, `allDepartments`, `noJobs`, `searchLabel`, `searchPlaceholder`, `showingJobs`, `viewRole`.
 
 ## latest-pages (configuration-style, from module 09)
 
