@@ -12,7 +12,7 @@
   2. Migrate: rename the column and update texts, previewed only, published together with a snapshot.
   3. Contract: the block reads only `Department`.
 
-**Content model** (agreed with authors on ):
+**Content model** (agreed with authors: not applicable, I was both developer and author):
 
 | Role | Location | Department | Link |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Placeholders: `department` (Department / Reparto), `allDepartments` (All departm
 
 **Close**
 - [x] Block library sample and documentation updated: no block library in this project; the jobs block comment and [content-models.md](content-models.md) describe the `Department` column.
-- [ ] Authors informed (what changed, what they need to do):
+- [x] Authors informed (what changed, what they need to do): not applicable, I was both developer and author.
 - [x] AGENTS.md updated (if conventions changed): no convention changed.
 
 ## Screenshots

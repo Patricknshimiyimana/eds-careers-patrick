@@ -97,11 +97,12 @@ Three sections separated by section breaks (`---`), no block table:
 
 `/<lang>/jobs-data` (one row per job; rows without `Role` are skipped, `Link` may be empty):
 
-| Role                | Location | Team        | Link                        |
+| Role                | Location | Department  | Link                        |
 | ------------------- | -------- | ----------- | --------------------------- |
 | Front-end developer | Milan    | Engineering | /en/jobs/frontend-developer |
 | Content author      | Rome     | Content     | /en/jobs/content-author     |
 | UX designer         | Remote   | Design      |                             |
+| Back-end developer  | Milan    | Engineering |                             |
 
 `/<lang>/placeholders` (columns `Key` and `Text` in each language's sheet; both languages shown side by side here):
 
@@ -109,7 +110,14 @@ Three sections separated by section breaks (`---`), no block table:
 | -------------- | ------------------------------------ | ----------------------------------------- |
 | filterLocation | Location                             | Sede                                      |
 | allLocations   | All locations                        | Tutte le sedi                             |
-| noJobs         | No open positions for this location. | Nessuna posizione aperta per questa sede. |
+| noJobs         | No open positions match these filters. | Nessuna posizione aperta con questi filtri. |
+| department     | Department                           | Reparto                                   |
+| allDepartments | All departments                      | Tutti i reparti                           |
+| searchLabel    | Role or keyword                      | Ruolo o parola chiave                     |
+| searchPlaceholder | e.g. developer                    | es. sviluppatore                          |
+| searchButton   | Search jobs                          | Cerca                                     |
+| showingJobs    | Showing {0} of {1} roles             | {0} di {1} posizioni                      |
+| viewRole       | View role                            | Vedi ruolo                                |
 
 `/metadata` (root, bulk metadata):
 
