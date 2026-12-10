@@ -5,8 +5,6 @@ import { fetchPlaceholders } from '../../scripts/i18n.js';
  * a location filter and a department filter.
  * Content model: one cell with a link to the sheet, e.g. /en/jobs-data.json
  * Sheet columns: Role, Location, Department, Link, and optionally Summary.
- * Expand step of the team → department change: a sheet that still has the
- * old Team column keeps working, and ?team= links are still understood.
  * The filters read and write URL parameters (?q=…&location=…&department=…),
  * so the hero search and shared links open the list already filtered.
  * Variant "list": the roles only, without filters (e.g. on the home page).
@@ -63,9 +61,8 @@ export default async function decorate(block) {
   } catch {
     // no sheet: render an empty list
   }
-  // Department replaces Team; fall back to Team while sheets are migrated
   const jobs = data.filter((job) => job.Role)
-    .map((job) => ({ ...job, Department: job.Department || job.Team || '' }));
+    .map((job) => ({ ...job, Department: job.Department || '' }));
 
   const ph = await fetchPlaceholders();
   const text = (key, fallback) => ph[key] || fallback;
@@ -189,7 +186,6 @@ export default async function decorate(block) {
 
     if (updateUrl) {
       const url = new URL(window.location.href);
-      url.searchParams.delete('team');
       const values = [['q', keyword.value.trim()], ['location', location.select.value],
         ['department', department.select.value]];
       values.forEach(([key, value]) => {
@@ -207,7 +203,7 @@ export default async function decorate(block) {
     if (value && [...select.options].some((o) => o.value === value)) select.value = value;
   };
   setIfOption(location.select, params.get('location'));
-  setIfOption(department.select, params.get('department') || params.get('team'));
+  setIfOption(department.select, params.get('department'));
 
   keyword.addEventListener('input', () => apply());
   location.select.addEventListener('change', () => apply());
